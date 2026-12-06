@@ -11,7 +11,7 @@ readme = "README.md"
 
 [dependencies]
 ab_glyph = "0.2.1"
-approx = "0.5"
+approx = "0.7"
 xi-unicode = "0.3"
 
 [dev-dependencies]

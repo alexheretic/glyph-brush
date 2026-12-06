@@ -1,3 +1,6 @@
+# Unreleased (0.2.5)
+* Update _approx_ to `0.7`.
+
 # 0.2.4
 * Fix `SectionText::scale` docs.
 * Improve `SectionGlyph` docs.
