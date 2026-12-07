@@ -10,10 +10,10 @@ mod init;
 
 use cgmath::{Matrix4, Rad, Transform, Vector3};
 use gfx::{
-    format::{Depth, Srgba8},
     Device,
+    format::{Depth, Srgba8},
 };
-use gfx_glyph::{ab_glyph, GlyphBrush};
+use gfx_glyph::{GlyphBrush, ab_glyph};
 use glutin::surface::GlSurface;
 use glutin_winit::GlWindow;
 use init::init_example;

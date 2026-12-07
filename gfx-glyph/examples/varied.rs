@@ -5,8 +5,8 @@
 mod init;
 
 use gfx::{
-    format::{Depth, Srgba8},
     Device,
+    format::{Depth, Srgba8},
 };
 use gfx_glyph::{ab_glyph::*, *};
 use glutin::surface::GlSurface;

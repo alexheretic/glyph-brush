@@ -618,7 +618,7 @@ impl DrawCache {
 
                 // divide glyphs into texture rows where a matching glyph texture
                 // already exists & glyphs where new textures must be cached
-                for (font_id, ref glyph) in &self.queue {
+                for (font_id, glyph) in &self.queue {
                     let glyph_info = self.lossy_info_for(*font_id, glyph);
                     if let Some((row, ..)) = self.all_glyphs.get(&glyph_info) {
                         in_use_rows.insert(*row);
@@ -897,23 +897,25 @@ impl DrawCache {
                 let to_main = to_main.clone();
                 let local = worker_qs.pop().unwrap();
 
-                rayon::spawn(move || loop {
-                    let task = local.pop().or_else(|| {
-                        std::iter::repeat_with(|| {
-                            rasterize_queue
-                                .steal_batch_and_pop(&local)
-                                .or_else(|| stealers.iter().map(|s| s.steal()).collect())
-                        })
-                        .find(|s| !s.is_retry())
-                        .and_then(|s| s.success())
-                    });
+                rayon::spawn(move || {
+                    loop {
+                        let task = local.pop().or_else(|| {
+                            std::iter::repeat_with(|| {
+                                rasterize_queue
+                                    .steal_batch_and_pop(&local)
+                                    .or_else(|| stealers.iter().map(|s| s.steal()).collect())
+                            })
+                            .find(|s| !s.is_retry())
+                            .and_then(|s| s.success())
+                        });
 
-                    match task {
-                        Some((tex_coords, glyph)) => {
-                            let pixels = draw_glyph(tex_coords, &glyph, pad_glyphs);
-                            to_main.send((tex_coords, pixels)).unwrap();
+                        match task {
+                            Some((tex_coords, glyph)) => {
+                                let pixels = draw_glyph(tex_coords, &glyph, pad_glyphs);
+                                to_main.send((tex_coords, pixels)).unwrap();
+                            }
+                            None => break,
                         }
-                        None => break,
                     }
                 });
             }

@@ -1,7 +1,7 @@
 use crate::{
+    FontId, SectionText,
     linebreak::{EolLineBreak, LineBreak, LineBreaker},
     words::Words,
-    FontId, SectionText,
 };
 use ab_glyph::*;
 use std::{

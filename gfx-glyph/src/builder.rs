@@ -6,7 +6,7 @@ use glyph_brush::delegate_glyph_brush_builder_fns;
 /// # Example
 ///
 /// ```no_run
-/// use gfx_glyph::{ab_glyph::FontArc, GlyphBrushBuilder};
+/// use gfx_glyph::{GlyphBrushBuilder, ab_glyph::FontArc};
 /// # let gfx_factory: gfx_device_gl::Factory = unimplemented!();
 ///
 /// let dejavu = FontArc::try_from_slice(include_bytes!("../../fonts/DejaVuSans.ttf")).unwrap();

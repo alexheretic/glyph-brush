@@ -1,5 +1,5 @@
 use crate::{
-    default_transform, GlyphBrush, RawAndFormat, RawDepthStencilView, RawRenderTargetView,
+    GlyphBrush, RawAndFormat, RawDepthStencilView, RawRenderTargetView, default_transform,
 };
 use glyph_brush::ab_glyph::*;
 use std::{hash::BuildHasher, marker::PhantomData};

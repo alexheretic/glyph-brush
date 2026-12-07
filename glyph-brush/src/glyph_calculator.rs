@@ -130,7 +130,7 @@ pub trait GlyphCruncher<F: Font = FontArc, X: Clone = Extra> {
 /// # Example
 ///
 /// ```
-/// use glyph_brush::{ab_glyph::FontArc, GlyphCalculatorBuilder, GlyphCruncher, Section, Text};
+/// use glyph_brush::{GlyphCalculatorBuilder, GlyphCruncher, Section, Text, ab_glyph::FontArc};
 ///
 /// let dejavu = FontArc::try_from_slice(include_bytes!("../../fonts/DejaVuSans.ttf")).unwrap();
 /// let glyphs = GlyphCalculatorBuilder::using_font(dejavu).build();
@@ -322,7 +322,7 @@ impl<F, X, H> Drop for GlyphCalculatorGuard<'_, F, X, H> {
 /// # Example
 ///
 /// ```no_run
-/// use glyph_brush::{ab_glyph::FontArc, GlyphCalculator, GlyphCalculatorBuilder};
+/// use glyph_brush::{GlyphCalculator, GlyphCalculatorBuilder, ab_glyph::FontArc};
 ///
 /// let dejavu = FontArc::try_from_slice(include_bytes!("../../fonts/DejaVuSans.ttf")).unwrap();
 /// let mut glyphs: GlyphCalculator = GlyphCalculatorBuilder::using_font(dejavu).build();

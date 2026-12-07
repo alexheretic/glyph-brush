@@ -1,8 +1,8 @@
 use crate::{
+    SectionGlyph, SectionText,
     characters::{Character, Characters},
     linebreak::{LineBreak, LineBreaker},
     lines::Lines,
-    SectionGlyph, SectionText,
 };
 use ab_glyph::*;
 use std::iter::{FusedIterator, Iterator, Peekable};

@@ -1,4 +1,4 @@
-use criterion::{criterion_group, criterion_main, Criterion};
+use criterion::{Criterion, criterion_group, criterion_main};
 use glyph_brush_draw_cache::*;
 use glyph_brush_layout::ab_glyph::*;
 use std::sync::LazyLock;

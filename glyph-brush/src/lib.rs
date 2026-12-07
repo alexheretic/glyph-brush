@@ -1,6 +1,6 @@
 //! ```
 //! use glyph_brush::{
-//!     ab_glyph::FontArc, BrushAction, BrushError, GlyphBrushBuilder, Section, Text,
+//!     BrushAction, BrushError, GlyphBrushBuilder, Section, Text, ab_glyph::FontArc,
 //! };
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {

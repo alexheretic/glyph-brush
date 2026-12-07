@@ -7,7 +7,7 @@ use std::hash::BuildHasher;
 ///
 /// # Example
 /// ```
-/// use glyph_brush::{ab_glyph::FontArc, GlyphBrush, GlyphBrushBuilder};
+/// use glyph_brush::{GlyphBrush, GlyphBrushBuilder, ab_glyph::FontArc};
 /// # type Vertex = ();
 ///
 /// let dejavu = FontArc::try_from_slice(include_bytes!("../../../fonts/DejaVuSans.ttf")).unwrap();

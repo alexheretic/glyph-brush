@@ -64,10 +64,10 @@ impl Iterator for AnyCharLineBreakerIter<'_> {
                 break;
             }
         }
-        if let Some((break_index, true)) = self.current_break {
-            if break_index == b_index + c_len {
-                return Some(LineBreak::Hard(break_index));
-            }
+        if let Some((break_index, true)) = self.current_break
+            && break_index == b_index + c_len
+        {
+            return Some(LineBreak::Hard(break_index));
         }
         Some(LineBreak::Soft(b_index + c_len))
     }

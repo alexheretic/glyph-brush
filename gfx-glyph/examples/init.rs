@@ -10,7 +10,7 @@ use winit::window::Window;
 /// Setup env vars, init logging & notify about --release performance.
 pub fn init_example(example_name: &str) {
     if env::var_os("RUST_LOG").is_none() {
-        env::set_var("RUST_LOG", "gfx_glyph=warn");
+        unsafe { env::set_var("RUST_LOG", "gfx_glyph=warn") };
     }
     env_logger::init();
 
@@ -23,7 +23,7 @@ pub fn init_example(example_name: &str) {
 
     // disables vsync maybe
     if env::var_os("vblank_mode").is_none() {
-        env::set_var("vblank_mode", "0");
+        unsafe { env::set_var("vblank_mode", "0") };
     }
 }
 

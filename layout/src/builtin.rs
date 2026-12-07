@@ -1,5 +1,5 @@
 use super::{BuiltInLineBreaker, GlyphPositioner, LineBreaker, SectionGeometry, ToSectionText};
-use crate::{characters::Characters, GlyphChange, SectionGlyph};
+use crate::{GlyphChange, SectionGlyph, characters::Characters};
 use ab_glyph::*;
 
 /// Built-in [`GlyphPositioner`](trait.GlyphPositioner.html) implementations.

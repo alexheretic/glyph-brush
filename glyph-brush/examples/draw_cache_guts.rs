@@ -37,7 +37,7 @@ fn main() -> Res<()> {
 
     // disables vsync maybe
     if env::var_os("vblank_mode").is_none() {
-        env::set_var("vblank_mode", "0");
+        unsafe { env::set_var("vblank_mode", "0") };
     }
 
     EventLoop::new()?.run_app(&mut WinitApp(None))?;

@@ -1,4 +1,4 @@
-use criterion::{criterion_group, criterion_main, measurement::WallTime, Bencher, Criterion};
+use criterion::{Bencher, Criterion, criterion_group, criterion_main, measurement::WallTime};
 use glyph_brush_draw_cache::*;
 use glyph_brush_layout::ab_glyph::*;
 use std::sync::LazyLock;

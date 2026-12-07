@@ -1,4 +1,4 @@
-use criterion::{criterion_group, criterion_main, Bencher, Criterion};
+use criterion::{Bencher, Criterion, criterion_group, criterion_main};
 use glyph_brush::{ab_glyph::*, *};
 use std::borrow::Cow;
 

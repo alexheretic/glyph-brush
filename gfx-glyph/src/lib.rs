@@ -46,19 +46,19 @@ mod draw_builder;
 
 pub use crate::{builder::*, draw_builder::*};
 pub use glyph_brush::{
-    ab_glyph, legacy, BuiltInLineBreaker, Extra, FontId, GlyphCruncher, GlyphPositioner,
-    HorizontalAlign, Layout, LineBreak, LineBreaker, OwnedSection, OwnedText, Section,
-    SectionGeometry, SectionGlyph, SectionGlyphIter, SectionText, Text, VerticalAlign,
+    BuiltInLineBreaker, Extra, FontId, GlyphCruncher, GlyphPositioner, HorizontalAlign, Layout,
+    LineBreak, LineBreaker, OwnedSection, OwnedText, Section, SectionGeometry, SectionGlyph,
+    SectionGlyphIter, SectionText, Text, VerticalAlign, ab_glyph, legacy,
 };
 
-use crate::pipe::{glyph_pipe, GlyphVertex, IntoDimensions, RawAndFormat};
+use crate::pipe::{GlyphVertex, IntoDimensions, RawAndFormat, glyph_pipe};
 use gfx::{
     format,
     handle::{self, RawDepthStencilView, RawRenderTargetView},
     texture,
     traits::FactoryExt,
 };
-use glyph_brush::{ab_glyph::*, BrushAction, BrushError, DefaultSectionHasher};
+use glyph_brush::{BrushAction, BrushError, DefaultSectionHasher, ab_glyph::*};
 use log::{log_enabled, warn};
 use std::{
     borrow::Cow,
